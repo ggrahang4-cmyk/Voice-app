@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVA | We are Storytellers</title>
+    <meta name="description" content="AVA is an ultra-low latency AI voice agent designed to automate trucking dispatch and lead capture.">
+    
+    <!-- Typography: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/landing.css">
+</head>
+<body>
+    <!-- Ethereal Shadows Background (Disabled to showcase Background Paths) -->
+    <!--
+    <div class="ethereal-bg">
+        <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+            <defs>
+                <filter id="ethereal-shadow-filter">
+                    <feTurbulence result="undulation" numOctaves="2" baseFrequency="0.0005,0.002" seed="0" type="turbulence" />
+                    <feColorMatrix id="ethereal-hue-matrix" in="undulation" type="hueRotate" values="180" result="rotated-noise" />
+                    <feColorMatrix in="rotated-noise" result="circulation" type="matrix" values="4 0 0 0 1  4 0 0 0 1  4 0 0 0 1  1 0 0 0 0" />
+                    <feDisplacementMap in="SourceGraphic" in2="circulation" scale="100" result="dist" />
+                    <feDisplacementMap in="dist" in2="rotated-noise" scale="100" result="output" />
+                </filter>
+            </defs>
+        </svg>
+        <div class="ethereal-filter">
+            <div class="ethereal-mask"></div>
+        </div>
+        <div class="ethereal-noise"></div>
+    </div>
+    -->
+
+    <!-- Native Background Paths Container -->
+    <div id="background-paths-container" class="absolute-bg pointer-events-none"></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">AVA</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#demo">Demo</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#about">About</a>
+                <a href="/dashboard" class="btn-contact">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <div class="container hero-content text-center">
+                <h1 id="hero-title" class="tracking-tighter">The Future of <br>Voice Automation</h1>
+                
+                <!-- Discover Excellence Glassmorphism Button -->
+                <div class="discover-btn-wrapper">
+                    <button class="btn-discover">
+                        <span class="btn-text">Discover Excellence</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section id="expertise">
+            <div class="container">
+                <h2 class="narrative-title reveal">
+                    Missed calls without follow-up, <br>
+                    leads without <span class="highlight">engagement</span>, <br>
+                    and dispatch without speed <br>
+                    simply cost you money.
+                </h2>
+            </div>
+        </section>
+
+        <section id="how-it-works">
+            <div class="container">
+                <div class="narrative-header" style="text-align: center; margin-bottom: 6rem;">
+                    <h2 class="narrative-title reveal">
+                        Plug in. <span class="highlight">Train</span>. Deploy.
+                    </h2>
+                    <p class="hero-subtext reveal" style="margin-top: 2rem; max-width: 800px; margin-inline: auto; font-size: 2rem;">
+                        Whether you are a Doctor, Plumber, or Real Estate Agent, AVA sets up in 4 simple steps to automate your scheduling and lead capture.
+                    </p>
+                </div>
+
+                <div class="steps-grid-4">
+                    <div class="step-card step-reveal">
+                        <img src="/static/images/step_1_light.png" alt="Connect Phone" class="step-image">
+                        <div class="step-number">01</div>
+                        <h3>Get Your Number</h3>
+                        <p>Choose a new Twilio number or simply set up call forwarding from your existing business line.</p>
+                    </div>
+                    <div class="step-card step-reveal">
+                        <img src="/static/images/step_2_light.png" alt="AI Personality" class="step-image">
+                        <div class="step-number">02</div>
+                        <h3>Select Personality</h3>
+                        <p>Choose AVA's voice and personality to match your brand—professional for clinics, or friendly for real estate.</p>
+                    </div>
+                    <div class="step-card step-reveal">
+                        <img src="/static/images/step_3_light.png" alt="Calendar Sync" class="step-image">
+                        <div class="step-number">03</div>
+                        <h3>Plugin Calendar</h3>
+                        <p>Sync AVA with your calendar so it can instantly browse your empty spots and book appointments.</p>
+                    </div>
+                    <div class="step-card step-reveal">
+                         <img src="/static/images/step_4_light.png" alt="Go Live" class="step-image">
+                        <div class="step-number">04</div>
+                        <h3>Wallah! Go Live.</h3>
+                        <p>Your AI agent is ready. Let AVA handle the phone 24/7 while you focus on your clients.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="work">
+            <div class="container">
+                <h2 class="narrative-title reveal">
+                    Automating your logistics <br>
+                    is in our <span class="highlight">DNA</span>.
+                </h2>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-left">
+                &copy; 2024 AVA Logistics AI. All rights reserved.
+            </div>
+            <div class="footer-right">
+                <a href="#" class="btn-contact">Get Started</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP for Smooth Narrative Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="/static/js/landing.js"></script>
+</body>
+</html>
+

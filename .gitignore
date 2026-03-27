@@ -1,0 +1,17 @@
+# Python Environments
+.env
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Ephemeral Data
+voice_app.db
+error_log.txt
+
+# Node / Mobile App
+node_modules/
+.expo/
+dist/
+.DS_Store
+Thumbs.db

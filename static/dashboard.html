@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVA Dashboard | Intelligence for Logistics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="blob-bg">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+    
+    <div class="app-container">
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                <h2>AVA</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active" data-view="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Overview
+                </li>
+                <li data-view="leads">
+                    <i class="fa-solid fa-user-tag"></i> Leads
+                </li>
+                <li data-view="calls">
+                    <i class="fa-solid fa-phone-volume"></i> Logs
+                </li>
+                <li data-view="settings">
+                    <i class="fa-solid fa-sliders"></i> Settings
+                </li>
+            </ul>
+            
+            <div class="tenant-profile">
+                <div class="avatar" id="tenant-avatar">E</div>
+                <div class="tenant-details">
+                    <span class="tenant-name" id="tenant-name">Loading...</span>
+                    <span class="tenant-status"><span class="status-dot"></span> Active</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar glass-panel">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search leads, calls, transcripts...">
+                </div>
+            </header>
+
+            <div class="view-container" id="view-dashboard">
+                <div class="header-section">
+                    <h1 class="gradient-text">Overview</h1>
+                    <p>Real-time performance of your Voice Agent</p>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel fade-in" style="animation-delay: 0.1s;">
+                        <div class="metric-icon blue"><i class="fa-solid fa-phone"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="metric-calls">0</span>
+                            <span class="metric-label">Total Calls</span>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-panel fade-in" style="animation-delay: 0.2s;">
+                        <div class="metric-icon green"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="metric-leads">0</span>
+                            <span class="metric-label">Leads Captured</span>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-panel fade-in" style="animation-delay: 0.3s;">
+                        <div class="metric-icon purple"><i class="fa-solid fa-clock"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="metric-minutes">0</span>
+                            <span class="metric-label">Minutes Used</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-section fade-in" style="animation-delay: 0.4s;">
+                    <div class="section-header">
+                        <h2>High Value Leads</h2>
+                        <button class="btn btn-outline" onclick="switchView('leads')">View All</button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Caller</th>
+                                    <th>Company</th>
+                                    <th>Fleet Size</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="high-value-leads-body">
+                                <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-container hidden" id="view-leads">
+                <div class="header-section">
+                    <h1 class="gradient-text">All Leads</h1>
+                    <button class="btn btn-primary"><i class="fa-solid fa-download"></i> Export</button>
+                </div>
+                <div class="table-container glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Company</th>
+                                <th>Fleet Size</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="view-container hidden" id="view-calls">
+                <div class="header-section">
+                    <h1 class="gradient-text">Call Logs</h1>
+                </div>
+                <div class="table-container glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Call SID</th>
+                                <th>From</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Transcript</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calls-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="view-container hidden" id="view-settings">
+                <div class="header-section">
+                    <h1 class="gradient-text">Agent Settings</h1>
+                </div>
+                <div class="settings-card glass-panel">
+                    <h3 style="margin-bottom: 20px; color: var(--text-light);">AI Instructions</h3>
+                    <div class="form-group">
+                        <label for="system-prompt">System Prompt</label>
+                        <textarea id="system-prompt" rows="6" class="form-control" placeholder="Instruct your agent here..."></textarea>
+                    </div>
+                    <div class="form-group" style="margin-top: 20px;">
+                        <button class="btn btn-primary" id="save-settings"><i class="fa-solid fa-save"></i> Save Changes</button>
+                        <span id="save-status" style="margin-left: 15px; color: var(--success-color); opacity: 0; transition: opacity 0.3s;">Saved Successfully!</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal for Transcript -->
+    <div id="transcript-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2 style="margin-bottom: 15px;">Call Transcript</h2>
+            <div id="transcript-text" class="transcript-box"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
